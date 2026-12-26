@@ -1,17 +1,18 @@
-Sistem Manajemen Laundry – Kelompok 2
+Sistem Manajemen Laundry - Kelompok 2
 
-Aplikasi Sistem Manajemen Laundry merupakan aplikasi berbasis Python yang digunakan untuk mengelola pesanan laundry. Aplikasi ini menyediakan fitur pencatatan pesanan, pengelolaan status laundry, pencarian data pelanggan, serta laporan omzet dengan penyimpanan data menggunakan file JSON.
+Aplikasi Sistem Manajemen Laundry merupakan aplikasi berbasis Python yang digunakan untuk mengelola pesanan laundry. Aplikasi ini menyediakan antarmuka desktop (GUI) untuk memudahkan pengguna dalam mencatat pesanan, menghitung biaya, mengelola status laundry, dan melihat laporan omzet.
 
 Fitur Aplikasi
 
-1. Menambahkan pesanan baru (nama pelanggan, nomor WhatsApp, layanan, dan berat laundry).
-2. Menampilkan daftar pesanan aktif.
-3. Mengubah status pesanan (Antre, Dicuci, Selesai, Diambil).
-4. Mencari pesanan berdasarkan ID atau nama pelanggan.
-5. Menampilkan laporan jumlah pesanan dan total omzet.
-6. Menghapus pesanan yang salah input atau dibatalkan.
-7. Memindahkan pesanan yang sudah diambil secara otomatis ke riwayat.
-8. Menampilkan struk pesanan.
+1. Tambah Pesanan – Mencatat pesanan baru berupa nama pelanggan, nomor WhatsApp, layanan, dan berat laundry.
+2. Struk Pesanan – Menampilkan informasi detail pesanan setelah disimpan.
+3. Daftar Pesanan – Menampilkan seluruh pesanan laundry yang masih aktif.
+4. Ubah Status Pesanan – Mengubah status pesanan menjadi Antre, Dicuci, Selesai, atau Diambil.
+5. Pencarian Pesanan – Mencari pesanan berdasarkan ID atau nama pelanggan.
+6. Perhitungan Otomatis – Menghitung total biaya berdasarkan jenis layanan dan berat laundry.
+7. Laporan Omzet – Menampilkan jumlah pesanan, pesanan yang sedang diproses, pesanan selesai, dan total omzet.
+8. Riwayat Pesanan – Memindahkan pesanan yang sudah diambil ke riwayat.
+9. Hapus Pesanan – Menghapus pesanan yang tidak diperlukan.
 
 Daftar Harga
 
@@ -24,25 +25,30 @@ Express (1 Hari)| Rp 12.000
 Teknologi yang Digunakan
 
 - Python
-- Tkinter (antarmuka GUI)
+- Tkinter (antarmuka desktop / GUI)
 - JSON (penyimpanan data)
 
 Struktur File
 
-- "SistemManajemenLaundry_Kelompok2.py" – Program utama dan pengelolaan data.
-- "laundry_ui.py" – Tampilan aplikasi berbasis GUI.
-- "README.md" – Dokumentasi aplikasi.
+- "SistemManajemenLaundry_Kelompok2.py" – Program utama dan pengelolaan data laundry.
+- "laundry_ui.py" – Tampilan antarmuka desktop.
+- "data_laundry.json" – Penyimpanan data pesanan.
+- "README.md" – Dokumentasi proyek.
 
 Cara Menjalankan Aplikasi
 
-Pastikan Python sudah terinstal di komputer.
-
-1. Menjalankan versi GUI (Desktop)
-
-Buka terminal pada folder proyek, kemudian jalankan:
+1. Pastikan Python sudah terinstal di komputer.
+2. Simpan seluruh file aplikasi dalam satu folder.
+3. Buka folder proyek melalui Visual Studio Code atau terminal.
+4. Jalankan perintah berikut:
 
 python laundry_ui.py
 
-2. Menjalankan versi Console
+5. Aplikasi Sistem Manajemen Laundry akan terbuka dan siap digunakan.
 
-python SistemManajemenLaundry_Kelompok2.py
+Kelompok 2
+
+Program Studi Teknik Informatika
+Universitas Pelita Bangsa
+Tahun 2026
+

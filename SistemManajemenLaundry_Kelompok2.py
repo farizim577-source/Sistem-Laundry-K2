@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import datetime
+from fitur_pesanan import tambah_pesanan, edit_pesanan
 
 FILE_DATA = "data_laundry.json"        # pesanan yang masih aktif
 FILE_RIWAYAT = "riwayat_laundry.json"  # pesanan yang sudah diambil
@@ -48,7 +48,7 @@ class SistemLaundry:
         self.simpan_data()
 
     def buat_id(self):
-        """ID baru = nomor terbesar (aktif + riwayat) + 1, agar tidak terpakai ulang."""
+        """ID baru = nomor terbesar (aktif + riwayat) + 1."""
         nomor = [int(p["id"].split("-")[1]) for p in self.pesanan + self.riwayat]
         return f"LND-{max(nomor, default=0) + 1:03d}"
 
@@ -57,60 +57,6 @@ class SistemLaundry:
             if p["id"] == id_cari:
                 return p
         return None
-
-    def tambah_pesanan(self):
-        print("\n=== TAMBAH PESANAN BARU ===")
-        nama = input("Nama Pelanggan : ").strip()
-        if not nama:
-            print("[!] Nama tidak boleh kosong.")
-            return
-
-        no_hp = input("No. WhatsApp   : ").strip()
-
-        print("\nPilih Jenis Layanan:")
-        for kode, (layanan, harga) in HARGA_LAYANAN.items():
-            print(f"  {kode}. {layanan:<18} - Rp {harga:,}/kg")
-
-        pilihan = input("Pilih (1-4)    : ").strip()
-        if pilihan not in HARGA_LAYANAN:
-            print("[!] Pilihan layanan tidak valid.")
-            return
-
-        try:
-            berat = float(input("Berat (kg)     : ").strip())
-            if berat <= 0:
-                print("[!] Berat harus lebih dari 0.")
-                return
-        except ValueError:
-            print("[!] Input berat harus berupa angka (contoh: 3 atau 2.5).")
-            return
-
-        nama_layanan, harga_per_kg = HARGA_LAYANAN[pilihan]
-        total_harga = int(berat * harga_per_kg)
-        id_pesanan = self.buat_id()
-
-        data_baru = {
-            "id": id_pesanan,
-            "tanggal": datetime.now().strftime("%Y-%m-%d %H:%M"),
-            "nama": nama,
-            "no_hp": no_hp,
-            "layanan": nama_layanan,
-            "berat": berat,
-            "total": total_harga,
-            "status": "Antre",
-        }
-
-        self.pesanan.append(data_baru)
-        self.simpan_data()
-
-        print("\n--- STRUK PESANAN ---")
-        print(f"ID Pesanan : {id_pesanan}")
-        print(f"Pelanggan  : {nama}")
-        print(f"Layanan    : {nama_layanan} ({berat} kg)")
-        print(f"Total      : Rp {total_harga:,}")
-        print("Status     : Antre")
-        print("---------------------")
-        print("[✓] Pesanan berhasil disimpan!")
 
     def tampilkan_semua(self):
         print("\n=== DAFTAR PESANAN AKTIF ===")
@@ -203,6 +149,15 @@ class SistemLaundry:
 
 def main():
     app = SistemLaundry()
+    aksi = {
+        "1": lambda: tambah_pesanan(app, HARGA_LAYANAN),
+        "2": app.tampilkan_semua,
+        "3": app.update_status,
+        "4": app.cari_pesanan,
+        "5": app.laporan_ringkas,
+        "6": app.hapus_pesanan,
+        "7": lambda: edit_pesanan(app, HARGA_LAYANAN),
+    }
 
     while True:
         print("\n===============================")
@@ -214,28 +169,19 @@ def main():
         print("4. Cari Pesanan")
         print("5. Laporan Ringkas")
         print("6. Hapus Pesanan")
+        print("7. Edit Pesanan")
         print("0. Keluar")
         print("===============================")
 
-        menu = input("Pilih menu (0-6): ").strip()
+        menu = input("Pilih menu (0-7): ").strip()
 
-        if menu == "1":
-            app.tambah_pesanan()
-        elif menu == "2":
-            app.tampilkan_semua()
-        elif menu == "3":
-            app.update_status()
-        elif menu == "4":
-            app.cari_pesanan()
-        elif menu == "5":
-            app.laporan_ringkas()
-        elif menu == "6":
-            app.hapus_pesanan()
-        elif menu == "0":
+        if menu == "0":
             print("Terima kasih! Sampai jumpa.")
             break
+        if menu in aksi:
+            aksi[menu]()
         else:
-            print("[!] Menu tidak tersedia, silakan pilih 0-6.")
+            print("[!] Menu tidak tersedia, silakan pilih 0-7.")
 
 
 if __name__ == "__main__":
